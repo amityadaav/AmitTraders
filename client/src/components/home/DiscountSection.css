@@ -1,0 +1,96 @@
+.discount {
+  padding: 16px 24px 8px;
+}
+
+.discount-banner {
+  background-color: var(--color-cream);
+  border-radius: 20px;
+  padding: 40px 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+
+.discount-eyebrow {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  color: var(--color-cream-dark);
+  margin-bottom: 10px;
+}
+
+.discount-text h2 {
+  font-family: var(--font-heading);
+  font-size: 2.1rem;
+  font-weight: 800;
+  color: var(--color-cream-dark);
+  margin-bottom: 10px;
+}
+
+.discount-text p {
+  font-size: 0.95rem;
+  color: #5c4a2a;
+}
+
+.discount-form {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  background-color: var(--color-white);
+  border-radius: 999px;
+  padding: 6px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+}
+
+.discount-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 18px;
+}
+
+.discount-input-icon {
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+}
+
+.discount-input-wrap input {
+  border: none;
+  outline: none;
+  font-size: 0.9rem;
+  width: 220px;
+  padding: 10px 0;
+  font-family: inherit;
+}
+
+.discount-submit-btn {
+  background-color: var(--color-black);
+  color: var(--color-white);
+  padding: 12px 26px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color 0.15s ease;
+}
+
+.discount-submit-btn:hover {
+  background-color: #2c2c2c;
+}
+
+@media (max-width: 720px) {
+  .discount-banner {
+    padding: 28px;
+  }
+
+  .discount-form {
+    width: 100%;
+  }
+
+  .discount-input-wrap input {
+    width: 100%;
+  }
+}

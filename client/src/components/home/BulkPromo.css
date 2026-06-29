@@ -1,0 +1,78 @@
+.bulk-promo {
+  padding: 24px 24px 56px;
+}
+
+.bulk-promo-card {
+  background-color: var(--color-cream);
+  border-radius: 18px;
+  padding: 36px 40px;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.bulk-promo-icon-wrap {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  background-color: rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  color: var(--color-white);
+  flex-shrink: 0;
+}
+
+.bulk-promo-text {
+  flex: 1;
+  color: #5c4a2a;
+}
+
+.bulk-promo-eyebrow {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: #9c9c9c;
+  margin-bottom: 8px;
+}
+
+.bulk-promo-text h2 {
+  font-family: var(--font-heading);
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #5c4a2a;
+  margin-bottom: 6px;
+}
+
+.bulk-promo-text p {
+  font-size: 0.88rem;
+  color: #5c4a2a;
+}
+
+.bulk-promo-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background-color: var(--color-white);
+  color: var(--color-black);
+  padding: 13px 26px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background-color 0.15s ease;
+}
+
+.bulk-promo-cta:hover {
+  background-color: #e9e9e9;
+}
+
+@media (max-width: 780px) {
+  .bulk-promo-card {
+    flex-direction: column;
+    text-align: center;
+    padding: 32px 24px;
+  }
+}

@@ -1,0 +1,219 @@
+.pp-page {
+    width: 90%;
+  padding: 2rem 1rem 5rem;
+}
+
+.pp-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 0.875rem;
+  color: #777;
+  padding: 0;
+  margin-bottom: 2.5rem;
+  transition: color 0.2s;
+  font-family: inherit;
+}
+.pp-back:hover { color: #111; }
+
+/* ── Two-column ── */
+.pp-main {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: start;
+  margin-bottom: 5rem;
+}
+
+/* ── Image ── */
+.pp-image-wrap {
+  position: relative;
+  border-radius: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+.pp-image-wrap img {
+  width: 100%;
+  object-fit: contain;
+  display: block;
+  transition: transform 0.4s ease;
+}
+.pp-image-wrap:hover img { transform: scale(1.04); }
+
+.pp-badge {
+  position: absolute;
+  top: 1.25rem;
+  left: 1.25rem;
+  background: #111;
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.3rem 0.75rem;
+  border-radius: 50px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* ── Details ── */
+.pp-details {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  padding-top: 0.5rem;
+}
+
+.pp-category {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #999;
+  margin: 0;
+}
+
+.pp-name {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.15;
+  margin: 0;
+  color: #111;
+}
+
+.pp-rating {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+.pp-star           { font-size: 0.95rem; }
+.pp-star.filled    { color: #f5a623; }
+.pp-star.half      { color: #f5a623; opacity: 0.5; }
+.pp-star.empty     { color: #ddd; }
+.pp-rating-label   { margin-left: 0.5rem; font-size: 0.85rem; color: #777; }
+
+.pp-pricing {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.pp-price  { font-size: 2rem; font-weight: 700; color: #111; }
+.pp-bulk   { font-size: 0.85rem; color: #888; }
+.pp-bulk strong { color: #555; }
+
+.pp-desc {
+  font-size: 1rem;
+  color: #555;
+  line-height: 1.65;
+  margin: 0;
+  max-width: 38ch;
+}
+
+.pp-actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-top: 0.5rem;
+}
+
+.pp-cart-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.75rem;
+  background: #111;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.2s, transform 0.15s;
+}
+.pp-cart-btn:hover  { background: #333; transform: translateY(-1px); }
+.pp-cart-btn:active { transform: translateY(0); }
+
+.pp-bulk-btn {
+  padding: 0.85rem 1.75rem;
+  background: transparent;
+  color: #111;
+  border: 1.5px solid #d0d0d0;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  transition: border-color 0.2s, background 0.2s;
+}
+.pp-bulk-btn:hover { border-color: #111; background: #f7f7f7; }
+
+.pp-meta {
+  display: flex;
+  gap: 2.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid #eee;
+  margin-top: 0.5rem;
+}
+.pp-meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  font-size: 0.85rem;
+  color: #444;
+}
+.pp-meta-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #aaa;
+  font-weight: 600;
+}
+.pp-in-stock { color: #2d7a3a; font-weight: 600; }
+
+/* ── Suggested ── */
+.pp-suggested { border-top: 1px solid #eee; padding-top: 3rem; }
+.pp-suggested h2 {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #111;
+  margin: 0 0 1.75rem;
+}
+.pp-suggested-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+/* ── Not found ── */
+.pp-notfound {
+  text-align: center;
+  padding: 5rem 1rem;
+}
+.pp-notfound p  { font-size: 1.1rem; color: #555; margin-bottom: 1rem; }
+.pp-notfound button {
+  padding: 0.75rem 1.5rem;
+  background: #111;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.95rem;
+}
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  .pp-main { grid-template-columns: 1fr; gap: 2rem; }
+  .pp-name  { font-size: 1.6rem; }
+  .pp-price { font-size: 1.6rem; }
+}
+@media (max-width: 480px) {
+  .pp-actions { flex-direction: column; }
+  .pp-cart-btn,
+  .pp-bulk-btn { width: 100%; justify-content: center; }
+}
