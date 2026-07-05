@@ -1,290 +1,584 @@
+// import { useState } from 'react'
+// import { useSelector, useDispatch } from 'react-redux'
+// import { useNavigate } from 'react-router-dom'
+// import { FaArrowLeft, FaLock, FaCheckCircle } from 'react-icons/fa'
+// import { clearCart } from '../../redux/slices/cartSlice'
+// import './Checkout.css'
+
+// const initialForm = {
+//   fullName: '',
+//   email: '',
+//   phone: '',
+//   address: '',
+//   city: '',
+//   state: '',
+//   zip: '',
+//   country: 'India',
+//   cardName: '',
+//   cardNumber: '',
+//   expiry: '',
+//   cvv: '',
+// }
+
+// const Checkout = () => {
+//   const items = useSelector((state) => state.cart.items)
+//   const dispatch = useDispatch()
+//   const navigate = useNavigate()
+
+//   const [form, setForm] = useState(initialForm)
+//   const [errors, setErrors] = useState({})
+//   const [placing, setPlacing] = useState(false)
+//   const [placed, setPlaced] = useState(false)
+
+//   const subtotal = items.reduce((sum, item) => sum + item.price * item.quantity, 0)
+//   const shipping = subtotal >= 100 ? 0 : 9.99
+//   const total = subtotal + shipping
+
+//   const handleChange = (e) => {
+//     const { name, value } = e.target
+//     setForm((f) => ({ ...f, [name]: value }))
+//     setErrors((er) => ({ ...er, [name]: '' }))
+//   }
+
+//   const validate = () => {
+//     const err = {}
+//     if (!form.fullName.trim()) err.fullName = 'Required'
+//     if (!form.email.trim()) err.email = 'Required'
+//     else if (!/\S+@\S+\.\S+/.test(form.email)) err.email = 'Invalid email'
+//     if (!form.phone.trim()) err.phone = 'Required'
+//     if (!form.address.trim()) err.address = 'Required'
+//     if (!form.city.trim()) err.city = 'Required'
+//     if (!form.state.trim()) err.state = 'Required'
+//     if (!form.zip.trim()) err.zip = 'Required'
+//     if (!form.cardName.trim()) err.cardName = 'Required'
+//     if (!/^\d{16}$/.test(form.cardNumber.replace(/\s/g, ''))) err.cardNumber = 'Enter 16 digits'
+//     if (!/^\d{2}\/\d{2}$/.test(form.expiry)) err.expiry = 'MM/YY'
+//     if (!/^\d{3,4}$/.test(form.cvv)) err.cvv = '3-4 digits'
+//     return err
+//   }
+
+//   const handlePlaceOrder = (e) => {
+//     e.preventDefault()
+//     const err = validate()
+//     setErrors(err)
+//     if (Object.keys(err).length > 0) return
+
+//     setPlacing(true)
+//     setTimeout(() => {
+//       setPlacing(false)
+//       setPlaced(true)
+//       dispatch(clearCart())
+//     }, 1200)
+//   }
+
+//   if (placed) {
+//     return (
+//       <main className="checkout-page">
+//         <section className="checkout-hero">
+//           <div className="container checkout-hero-inner">
+//             <span className="checkout-eyebrow">ORDER CONFIRMED</span>
+//             <h1>You're All Set</h1>
+//           </div>
+//         </section>
+//         <section className="container">
+//           <div className="checkout-success">
+//             <FaCheckCircle className="checkout-success-icon" />
+//             <h3>Order placed!</h3>
+//             <p>Thanks{form.fullName ? `, ${form.fullName.split(' ')[0]}` : ''} — your order is on its way.</p>
+//             <button onClick={() => navigate('/')}>Back to Home</button>
+//           </div>
+//         </section>
+//       </main>
+//     )
+//   }
+
+//   if (items.length === 0) {
+//     return (
+//       <main className="checkout-page">
+//         <section className="checkout-hero">
+//           <div className="container checkout-hero-inner">
+//             <span className="checkout-eyebrow">CHECKOUT</span>
+//             <h1>Your Cart is Empty</h1>
+//           </div>
+//         </section>
+//         <section className="container">
+//           <div className="checkout-success">
+//             <p>Add a few items before checking out.</p>
+//             <button onClick={() => navigate('/')}>Continue Shopping</button>
+//           </div>
+//         </section>
+//       </main>
+//     )
+//   }
+
+//   return (
+//     <main className="checkout-page">
+//       {/* ── Hero ── */}
+//       <section className="checkout-hero">
+//         <div className="container checkout-hero-inner">
+//           <span className="checkout-eyebrow">SECURE CHECKOUT</span>
+//           <h1>Almost There</h1>
+//           <p>Fill in your shipping and payment details to complete your order.</p>
+//         </div>
+//       </section>
+
+//       <section className="container">
+//         <button className="checkout-back" onClick={() => navigate(-1)}>
+//           <FaArrowLeft /> Back
+//         </button>
+
+//         <form className="checkout-form-wrap" onSubmit={handlePlaceOrder}>
+//           {/* Left: forms */}
+//           <div className="checkout-forms">
+//             {/* Shipping */}
+//             <section className="checkout-card">
+//               <h2>Shipping Details</h2>
+
+//               <div className="checkout-grid">
+//                 <div className="checkout-field full">
+//                   <label>Full Name</label>
+//                   <input name="fullName" value={form.fullName} onChange={handleChange} placeholder="John Doe" />
+//                   {errors.fullName && <span className="checkout-error">{errors.fullName}</span>}
+//                 </div>
+
+//                 <div className="checkout-field">
+//                   <label>Email</label>
+//                   <input name="email" type="email" value={form.email} onChange={handleChange} placeholder="john@example.com" />
+//                   {errors.email && <span className="checkout-error">{errors.email}</span>}
+//                 </div>
+
+//                 <div className="checkout-field">
+//                   <label>Phone</label>
+//                   <input name="phone" value={form.phone} onChange={handleChange} placeholder="+91 98765 43210" />
+//                   {errors.phone && <span className="checkout-error">{errors.phone}</span>}
+//                 </div>
+
+//                 <div className="checkout-field full">
+//                   <label>Address</label>
+//                   <input name="address" value={form.address} onChange={handleChange} placeholder="Street address" />
+//                   {errors.address && <span className="checkout-error">{errors.address}</span>}
+//                 </div>
+
+//                 <div className="checkout-field">
+//                   <label>City</label>
+//                   <input name="city" value={form.city} onChange={handleChange} />
+//                   {errors.city && <span className="checkout-error">{errors.city}</span>}
+//                 </div>
+
+//                 <div className="checkout-field">
+//                   <label>State</label>
+//                   <input name="state" value={form.state} onChange={handleChange} />
+//                   {errors.state && <span className="checkout-error">{errors.state}</span>}
+//                 </div>
+
+//                 <div className="checkout-field">
+//                   <label>ZIP / Postal Code</label>
+//                   <input name="zip" value={form.zip} onChange={handleChange} />
+//                   {errors.zip && <span className="checkout-error">{errors.zip}</span>}
+//                 </div>
+
+//                 <div className="checkout-field">
+//                   <label>Country</label>
+//                   <select name="country" value={form.country} onChange={handleChange}>
+//                     <option>India</option>
+//                     <option>United States</option>
+//                     <option>United Kingdom</option>
+//                     <option>Canada</option>
+//                     <option>Australia</option>
+//                   </select>
+//                 </div>
+//               </div>
+//             </section>
+
+//             {/* Payment */}
+//             <section className="checkout-card">
+//               <h2>Payment</h2>
+
+//               <div className="checkout-grid">
+//                 <div className="checkout-field full">
+//                   <label>Name on Card</label>
+//                   <input name="cardName" value={form.cardName} onChange={handleChange} placeholder="John Doe" />
+//                   {errors.cardName && <span className="checkout-error">{errors.cardName}</span>}
+//                 </div>
+
+//                 <div className="checkout-field full">
+//                   <label>Card Number</label>
+//                   <input
+//                     name="cardNumber"
+//                     value={form.cardNumber}
+//                     onChange={handleChange}
+//                     placeholder="1234 5678 9012 3456"
+//                     maxLength={19}
+//                   />
+//                   {errors.cardNumber && <span className="checkout-error">{errors.cardNumber}</span>}
+//                 </div>
+
+//                 <div className="checkout-field">
+//                   <label>Expiry</label>
+//                   <input name="expiry" value={form.expiry} onChange={handleChange} placeholder="MM/YY" maxLength={5} />
+//                   {errors.expiry && <span className="checkout-error">{errors.expiry}</span>}
+//                 </div>
+
+//                 <div className="checkout-field">
+//                   <label>CVV</label>
+//                   <input name="cvv" value={form.cvv} onChange={handleChange} placeholder="123" maxLength={4} />
+//                   {errors.cvv && <span className="checkout-error">{errors.cvv}</span>}
+//                 </div>
+//               </div>
+
+//               <p className="checkout-secure">
+//                 <FaLock /> Your payment information is encrypted and secure.
+//               </p>
+//             </section>
+//           </div>
+
+//           {/* Right: order summary */}
+//           <div className="checkout-summary">
+//             <h2>Order Summary</h2>
+
+//             <div className="checkout-summary-items">
+//               {items.map((item) => (
+//                 <div className="checkout-summary-item" key={item.id}>
+//                   <img src={item.image} alt={item.name} />
+//                   <div className="checkout-summary-item-info">
+//                     <p>{item.name}</p>
+//                     <span>Qty {item.quantity}</span>
+//                   </div>
+//                   <span className="checkout-summary-item-price">
+//                     ${(item.price * item.quantity).toFixed(2)}
+//                   </span>
+//                 </div>
+//               ))}
+//             </div>
+
+//             <div className="checkout-summary-divider" />
+
+//             <div className="checkout-summary-row">
+//               <span>Subtotal</span>
+//               <span>${subtotal.toFixed(2)}</span>
+//             </div>
+//             <div className="checkout-summary-row">
+//               <span>Shipping</span>
+//               <span>{shipping === 0 ? 'Free' : `$${shipping.toFixed(2)}`}</span>
+//             </div>
+
+//             <div className="checkout-summary-divider" />
+
+//             <div className="checkout-summary-row checkout-summary-total">
+//               <span>Total</span>
+//               <span>${total.toFixed(2)}</span>
+//             </div>
+
+//             <button type="submit" className="checkout-place-btn" disabled={placing}>
+//               {placing ? 'Placing order…' : `Place Order — $${total.toFixed(2)}`}
+//             </button>
+//           </div>
+//         </form>
+//       </section>
+//     </main>
+//   )
+// }
+
+// export default Checkout
 import { useState } from 'react'
 import { useSelector, useDispatch } from 'react-redux'
 import { useNavigate } from 'react-router-dom'
-import { FaArrowLeft, FaLock, FaCheck } from 'react-icons/fa'
+import { FaArrowLeft, FaMoneyBillWave, FaCheckCircle, FaWhatsapp } from 'react-icons/fa'
 import { clearCart } from '../../redux/slices/cartSlice'
 import './Checkout.css'
 
-const STEPS = ['Shipping', 'Payment', 'Confirm']
+// TODO: replace with the store/seller's WhatsApp number
+// Format: country code + number, no "+", no spaces, no dashes
+// Example for India: '91' + '9876543210' = '919876543210'
+const SELLER_WHATSAPP_NUMBER = '919905906689'
+
+const initialForm = {
+  fullName: '',
+  email: '',
+  phone: '',
+  address: '',
+  city: '',
+  state: '',
+  zip: '',
+  country: 'India',
+}
 
 const Checkout = () => {
-  const items    = useSelector((state) => state.cart.items)
+  const items = useSelector((state) => state.cart.items)
   const dispatch = useDispatch()
   const navigate = useNavigate()
 
-  const [step, setStep] = useState(0)
-  const [placed, setPlaced] = useState(false)
-
-  const [shipping, setShipping] = useState({
-    firstName: '', lastName: '', email: '',
-    phone: '', address: '', city: '',
-    state: '', zip: '', country: 'US',
-  })
-
-  const [payment, setPayment] = useState({
-    cardName: '', cardNumber: '', expiry: '', cvv: '',
-  })
-
+  const [form, setForm] = useState(initialForm)
   const [errors, setErrors] = useState({})
+  const [placing, setPlacing] = useState(false)
+  const [placed, setPlaced] = useState(false)
+  const [orderId, setOrderId] = useState('')
 
-  const subtotal = items.reduce((s, i) => s + i.price * i.quantity, 0)
-  const shippingCost = subtotal >= 100 ? 0 : 9.99
-  const total = subtotal + shippingCost
+  const subtotal = items.reduce((sum, item) => sum + item.price * item.quantity, 0)
+  const shipping = subtotal >= 100 ? 0 : 9.99
+  const total = subtotal + shipping
 
-  const updateShipping = (e) =>
-    setShipping((p) => ({ ...p, [e.target.name]: e.target.value }))
-
-  const updatePayment = (e) => {
-    let { name, value } = e.target
-    if (name === 'cardNumber')
-      value = value.replace(/\D/g, '').slice(0, 16).replace(/(.{4})/g, '$1 ').trim()
-    if (name === 'expiry')
-      value = value.replace(/\D/g, '').slice(0, 4).replace(/(.{2})/, '$1/')
-    if (name === 'cvv')
-      value = value.replace(/\D/g, '').slice(0, 4)
-    setPayment((p) => ({ ...p, [name]: value }))
+  const handleChange = (e) => {
+    const { name, value } = e.target
+    setForm((f) => ({ ...f, [name]: value }))
+    setErrors((er) => ({ ...er, [name]: '' }))
   }
 
-  const validateShipping = () => {
-    const e = {}
-    if (!shipping.firstName.trim()) e.firstName = 'Required'
-    if (!shipping.lastName.trim())  e.lastName  = 'Required'
-    if (!shipping.email.trim() || !/\S+@\S+\.\S+/.test(shipping.email))
-      e.email = 'Valid email required'
-    if (!shipping.address.trim()) e.address = 'Required'
-    if (!shipping.city.trim())    e.city    = 'Required'
-    if (!shipping.zip.trim())     e.zip     = 'Required'
-    setErrors(e)
-    return Object.keys(e).length === 0
+  const validate = () => {
+    const err = {}
+    if (!form.fullName.trim()) err.fullName = 'Required'
+    if (!form.email.trim()) err.email = 'Required'
+    else if (!/\S+@\S+\.\S+/.test(form.email)) err.email = 'Invalid email'
+    if (!form.phone.trim()) err.phone = 'Required'
+    else if (!/^\+?[\d\s-]{7,15}$/.test(form.phone.trim())) err.phone = 'Invalid phone'
+    if (!form.address.trim()) err.address = 'Required'
+    if (!form.city.trim()) err.city = 'Required'
+    if (!form.state.trim()) err.state = 'Required'
+    if (!form.zip.trim()) err.zip = 'Required'
+    return err
   }
 
-  const validatePayment = () => {
-    const e = {}
-    if (!payment.cardName.trim())                        e.cardName   = 'Required'
-    if (payment.cardNumber.replace(/\s/g, '').length < 16) e.cardNumber = 'Enter 16-digit card number'
-    if (payment.expiry.length < 5)                        e.expiry    = 'Enter MM/YY'
-    if (payment.cvv.length < 3)                           e.cvv       = 'Enter CVV'
-    setErrors(e)
-    return Object.keys(e).length === 0
+  // Builds a nicely formatted WhatsApp message with the full order + buyer details
+  const buildWhatsAppMessage = (id) => {
+    const lines = []
+    lines.push(`*New Order — ${id}*`)
+    lines.push(`Payment: Cash on Delivery`)
+    lines.push('')
+    lines.push('*Items:*')
+    items.forEach((item) => {
+      lines.push(`• ${item.name} x${item.quantity} — $${(item.price * item.quantity).toFixed(2)}`)
+    })
+    lines.push('')
+    lines.push(`Subtotal: $${subtotal.toFixed(2)}`)
+    lines.push(`Shipping: ${shipping === 0 ? 'Free' : `$${shipping.toFixed(2)}`}`)
+    lines.push(`*Total (Collect on Delivery): $${total.toFixed(2)}*`)
+    lines.push('')
+    lines.push('*Buyer Details:*')
+    lines.push(`Name: ${form.fullName}`)
+    lines.push(`Email: ${form.email}`)
+    lines.push(`Phone: ${form.phone}`)
+    lines.push(`Address: ${form.address}`)
+    lines.push(`City: ${form.city}`)
+    lines.push(`State: ${form.state}`)
+    lines.push(`ZIP: ${form.zip}`)
+    lines.push(`Country: ${form.country}`)
+    return lines.join('\n')
   }
 
-  const handleNext = () => {
-    setErrors({})
-    if (step === 0 && !validateShipping()) return
-    if (step === 1 && !validatePayment())  return
-    if (step === 2) {
-      dispatch(clearCart())
+  const sendOrderToWhatsApp = (id) => {
+    const message = buildWhatsAppMessage(id)
+    const url = `https://wa.me/${SELLER_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`
+    window.open(url, '_blank', 'noopener,noreferrer')
+  }
+
+  const handlePlaceOrder = (e) => {
+    e.preventDefault()
+    const err = validate()
+    setErrors(err)
+    if (Object.keys(err).length > 0) return
+
+    setPlacing(true)
+    setTimeout(() => {
+      const id = `ORD-${Date.now().toString().slice(-8)}`
+      setOrderId(id)
+      setPlacing(false)
       setPlaced(true)
-      return
-    }
-    setStep((s) => s + 1)
-  }
-
-  if (items.length === 0 && !placed) {
-    return (
-      <div className="checkout-empty">
-        <p>Your cart is empty.</p>
-        <button onClick={() => navigate('/')}>Shop now</button>
-      </div>
-    )
+      sendOrderToWhatsApp(id)
+      dispatch(clearCart())
+    }, 1200)
   }
 
   if (placed) {
     return (
-      <div className="checkout-success">
-        <div className="checkout-success-icon"><FaCheck /></div>
-        <h2>Order placed!</h2>
-        <p>Thanks, {shipping.firstName}! You'll get a confirmation at <strong>{shipping.email}</strong>.</p>
-        <button onClick={() => navigate('/')}>Back to home</button>
-      </div>
+      <main className="checkout-page">
+        <section className="checkout-hero">
+          <div className="container checkout-hero-inner">
+            <span className="checkout-eyebrow">ORDER CONFIRMED</span>
+            <h1>You're All Set</h1>
+          </div>
+        </section>
+        <section className="container">
+          <div className="checkout-success">
+            <FaCheckCircle className="checkout-success-icon" />
+            <h3>Order placed!</h3>
+            <p>Thanks{form.fullName ? `, ${form.fullName.split(' ')[0]}` : ''} — your order {orderId} will be delivered soon. Pay cash on delivery.</p>
+            <p>
+              If WhatsApp didn't open automatically, tap below to send your order details.
+            </p>
+            <button
+              type="button"
+              className="checkout-whatsapp-btn"
+              onClick={() => sendOrderToWhatsApp(orderId)}
+            >
+              <FaWhatsapp /> Resend via WhatsApp
+            </button>
+            <button onClick={() => navigate('/')}>Back to Home</button>
+          </div>
+        </section>
+      </main>
+    )
+  }
+
+  if (items.length === 0) {
+    return (
+      <main className="checkout-page">
+        <section className="checkout-hero">
+          <div className="container checkout-hero-inner">
+            <span className="checkout-eyebrow">CHECKOUT</span>
+            <h1>Your Cart is Empty</h1>
+          </div>
+        </section>
+        <section className="container">
+          <div className="checkout-success">
+            <p>Add a few items before checking out.</p>
+            <button onClick={() => navigate('/')}>Continue Shopping</button>
+          </div>
+        </section>
+      </main>
     )
   }
 
   return (
-    <div className="checkout-page container">
-      {/* Header */}
-      <div className="checkout-header">
-        <button className="checkout-back" onClick={() => step === 0 ? navigate('/cart') : setStep(s => s - 1)}>
-          <FaArrowLeft /> {step === 0 ? 'Back to cart' : 'Back'}
+    <main className="checkout-page">
+      {/* ── Hero ── */}
+      <section className="checkout-hero">
+        <div className="container checkout-hero-inner">
+          <span className="checkout-eyebrow">SECURE CHECKOUT</span>
+          <h1>Almost There</h1>
+          <p>Fill in your shipping details to complete your order. Pay cash on delivery.</p>
+        </div>
+      </section>
+
+      <section className="container">
+        <button className="checkout-back" onClick={() => navigate(-1)}>
+          <FaArrowLeft /> Back
         </button>
-        <h1>Checkout</h1>
-      </div>
 
-      {/* Steps */}
-      <div className="checkout-steps">
-        {STEPS.map((s, i) => (
-          <div key={s} className={`checkout-step ${i === step ? 'active' : ''} ${i < step ? 'done' : ''}`}>
-            <div className="checkout-step-num">
-              {i < step ? <FaCheck /> : i + 1}
-            </div>
-            <span>{s}</span>
-          </div>
-        ))}
-      </div>
+        <form className="checkout-form-wrap" onSubmit={handlePlaceOrder}>
+          {/* Left: forms */}
+          <div className="checkout-forms">
+            {/* Shipping */}
+            <section className="checkout-card">
+              <h2>Shipping Details</h2>
 
-      <div className="checkout-body">
-        {/* ── Form panel ── */}
-        <div className="checkout-form-panel">
-
-          {/* Step 0: Shipping */}
-          {step === 0 && (
-            <div className="checkout-section">
-              <h2>Shipping details</h2>
-              <div className="checkout-row">
-                <div className="checkout-field">
-                  <label>First name</label>
-                  <input name="firstName" value={shipping.firstName} onChange={updateShipping} placeholder="Jane" />
-                  {errors.firstName && <span className="checkout-error">{errors.firstName}</span>}
+              <div className="checkout-grid">
+                <div className="checkout-field full">
+                  <label>Full Name</label>
+                  <input name="fullName" value={form.fullName} onChange={handleChange} placeholder="John Doe" />
+                  {errors.fullName && <span className="checkout-error">{errors.fullName}</span>}
                 </div>
-                <div className="checkout-field">
-                  <label>Last name</label>
-                  <input name="lastName" value={shipping.lastName} onChange={updateShipping} placeholder="Doe" />
-                  {errors.lastName && <span className="checkout-error">{errors.lastName}</span>}
-                </div>
-              </div>
-              <div className="checkout-row">
+
                 <div className="checkout-field">
                   <label>Email</label>
-                  <input name="email" type="email" value={shipping.email} onChange={updateShipping} placeholder="jane@example.com" />
+                  <input name="email" type="email" value={form.email} onChange={handleChange} placeholder="john@example.com" />
                   {errors.email && <span className="checkout-error">{errors.email}</span>}
                 </div>
+
                 <div className="checkout-field">
-                  <label>Phone <span className="checkout-optional">(optional)</span></label>
-                  <input name="phone" type="tel" value={shipping.phone} onChange={updateShipping} placeholder="+1 555 000 0000" />
+                  <label>Phone</label>
+                  <input name="phone" value={form.phone} onChange={handleChange} placeholder="+91 98765 43210" />
+                  {errors.phone && <span className="checkout-error">{errors.phone}</span>}
                 </div>
-              </div>
-              <div className="checkout-field checkout-field-full">
-                <label>Address</label>
-                <input name="address" value={shipping.address} onChange={updateShipping} placeholder="123 Main St" />
-                {errors.address && <span className="checkout-error">{errors.address}</span>}
-              </div>
-              <div className="checkout-row checkout-row-3">
+
+                <div className="checkout-field full">
+                  <label>Address</label>
+                  <input name="address" value={form.address} onChange={handleChange} placeholder="Street address" />
+                  {errors.address && <span className="checkout-error">{errors.address}</span>}
+                </div>
+
                 <div className="checkout-field">
                   <label>City</label>
-                  <input name="city" value={shipping.city} onChange={updateShipping} placeholder="New York" />
+                  <input name="city" value={form.city} onChange={handleChange} />
                   {errors.city && <span className="checkout-error">{errors.city}</span>}
                 </div>
+
                 <div className="checkout-field">
                   <label>State</label>
-                  <input name="state" value={shipping.state} onChange={updateShipping} placeholder="NY" />
+                  <input name="state" value={form.state} onChange={handleChange} />
+                  {errors.state && <span className="checkout-error">{errors.state}</span>}
                 </div>
+
                 <div className="checkout-field">
-                  <label>ZIP</label>
-                  <input name="zip" value={shipping.zip} onChange={updateShipping} placeholder="10001" />
+                  <label>ZIP / Postal Code</label>
+                  <input name="zip" value={form.zip} onChange={handleChange} />
                   {errors.zip && <span className="checkout-error">{errors.zip}</span>}
                 </div>
-              </div>
-              <div className="checkout-field checkout-field-half">
-                <label>Country</label>
-                <select name="country" value={shipping.country} onChange={updateShipping}>
-                  <option value="US">United States</option>
-                  <option value="UK">United Kingdom</option>
-                  <option value="CA">Canada</option>
-                  <option value="AU">Australia</option>
-                  <option value="IN">India</option>
-                </select>
-              </div>
-            </div>
-          )}
 
-          {/* Step 1: Payment */}
-          {step === 1 && (
-            <div className="checkout-section">
-              <h2>Payment details</h2>
-              <div className="checkout-secure-note">
-                <FaLock /> Your payment is encrypted and secure
-              </div>
-              <div className="checkout-field checkout-field-full">
-                <label>Name on card</label>
-                <input name="cardName" value={payment.cardName} onChange={updatePayment} placeholder="Jane Doe" />
-                {errors.cardName && <span className="checkout-error">{errors.cardName}</span>}
-              </div>
-              <div className="checkout-field checkout-field-full">
-                <label>Card number</label>
-                <input name="cardNumber" value={payment.cardNumber} onChange={updatePayment} placeholder="1234 5678 9012 3456" maxLength={19} />
-                {errors.cardNumber && <span className="checkout-error">{errors.cardNumber}</span>}
-              </div>
-              <div className="checkout-row">
                 <div className="checkout-field">
-                  <label>Expiry</label>
-                  <input name="expiry" value={payment.expiry} onChange={updatePayment} placeholder="MM/YY" maxLength={5} />
-                  {errors.expiry && <span className="checkout-error">{errors.expiry}</span>}
+                  <label>Country</label>
+                  <select name="country" value={form.country} onChange={handleChange}>
+                    <option>India</option>
+                    <option>United States</option>
+                    <option>United Kingdom</option>
+                    <option>Canada</option>
+                    <option>Australia</option>
+                  </select>
                 </div>
-                <div className="checkout-field">
-                  <label>CVV</label>
-                  <input name="cvv" value={payment.cvv} onChange={updatePayment} placeholder="123" maxLength={4} />
-                  {errors.cvv && <span className="checkout-error">{errors.cvv}</span>}
+              </div>
+            </section>
+
+            {/* Payment */}
+            <section className="checkout-card">
+              <h2>Payment</h2>
+
+              <div className="checkout-cod-box">
+                <FaMoneyBillWave className="checkout-cod-icon" />
+                <div>
+                  <p className="checkout-cod-title">Cash on Delivery</p>
+                  <p className="checkout-cod-desc">Pay in cash when your order arrives. No card details needed.</p>
                 </div>
               </div>
-            </div>
-          )}
 
-          {/* Step 2: Confirm */}
-          {step === 2 && (
-            <div className="checkout-section">
-              <h2>Review your order</h2>
-              <div className="checkout-confirm-block">
-                <h3>Shipping to</h3>
-                <p>{shipping.firstName} {shipping.lastName}</p>
-                <p>{shipping.address}, {shipping.city} {shipping.zip}</p>
-                <p>{shipping.email}</p>
-              </div>
-              <div className="checkout-confirm-block">
-                <h3>Payment</h3>
-                <p>Card ending in {payment.cardNumber.slice(-4)}</p>
-              </div>
-              <div className="checkout-confirm-items">
-                <h3>Items ({items.length})</h3>
-                {items.map((item) => (
-                  <div className="checkout-confirm-item" key={item.id}>
-                    <img src={item.image} alt={item.name} />
-                    <span className="checkout-confirm-name">{item.name}</span>
-                    <span className="checkout-confirm-qty">× {item.quantity}</span>
-                    <span className="checkout-confirm-price">${(item.price * item.quantity).toFixed(2)}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-
-          <button className="checkout-next-btn" onClick={handleNext}>
-            {step === 2 ? 'Place Order' : 'Continue'}
-          </button>
-        </div>
-
-        {/* ── Order summary ── */}
-        <div className="checkout-summary">
-          <h2>Order summary</h2>
-          <div className="checkout-summary-items">
-            {items.map((item) => (
-              <div className="checkout-summary-item" key={item.id}>
-                <div className="checkout-summary-img-wrap">
-                  <img src={item.image} alt={item.name} />
-                  <span className="checkout-summary-qty">{item.quantity}</span>
-                </div>
-                <span className="checkout-summary-name">{item.name}</span>
-                <span className="checkout-summary-price">${(item.price * item.quantity).toFixed(2)}</span>
-              </div>
-            ))}
+              <p className="checkout-secure">
+                <FaWhatsapp /> Your order details will be sent to us via WhatsApp so we can confirm delivery.
+              </p>
+            </section>
           </div>
-          <div className="checkout-summary-rows">
+
+          {/* Right: order summary */}
+          <div className="checkout-summary">
+            <h2>Order Summary</h2>
+
+            <div className="checkout-summary-items">
+              {items.map((item) => (
+                <div className="checkout-summary-item" key={item.id}>
+                  <img src={item.image} alt={item.name} />
+                  <div className="checkout-summary-item-info">
+                    <p>{item.name}</p>
+                    <span>Qty {item.quantity}</span>
+                  </div>
+                  <span className="checkout-summary-item-price">
+                    ${(item.price * item.quantity).toFixed(2)}
+                  </span>
+                </div>
+              ))}
+            </div>
+
+            <div className="checkout-summary-divider" />
+
             <div className="checkout-summary-row">
-              <span>Subtotal</span><span>${subtotal.toFixed(2)}</span>
+              <span>Subtotal</span>
+              <span>${subtotal.toFixed(2)}</span>
             </div>
             <div className="checkout-summary-row">
               <span>Shipping</span>
-              <span className={shippingCost === 0 ? 'checkout-free' : ''}>
-                {shippingCost === 0 ? 'Free' : `$${shippingCost.toFixed(2)}`}
-              </span>
+              <span>{shipping === 0 ? 'Free' : `$${shipping.toFixed(2)}`}</span>
             </div>
+
             <div className="checkout-summary-divider" />
+
             <div className="checkout-summary-row checkout-summary-total">
-              <span>Total</span><span>${total.toFixed(2)}</span>
+              <span>Total (Cash on Delivery)</span>
+              <span>${total.toFixed(2)}</span>
             </div>
+
+            <button type="submit" className="checkout-place-btn" disabled={placing}>
+              {placing ? 'Placing order…' : `Place Order (COD) — $${total.toFixed(2)}`}
+            </button>
           </div>
-        </div>
-      </div>
-    </div>
+        </form>
+      </section>
+    </main>
   )
 }
 

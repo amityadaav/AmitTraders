@@ -1,0 +1,209 @@
+.auth-page {
+  padding-bottom: 40px;
+}
+
+/* ── Hero ── */
+.auth-hero {
+  background-color: var(--color-black);
+  color: var(--color-white);
+  padding: 72px 24px;
+}
+
+.auth-hero-inner {
+  max-width: 720px;
+}
+
+.auth-eyebrow {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  color: #b9b9b9;
+  margin-bottom: 16px;
+}
+
+.auth-hero h1 {
+  font-family: var(--font-heading);
+  font-size: 2.6rem;
+  font-weight: 800;
+  line-height: 1.15;
+  margin-bottom: 18px;
+}
+
+.auth-hero p {
+  font-size: 1rem;
+  color: #c9c9c9;
+  line-height: 1.7;
+}
+
+/* ── Section ── */
+.auth-section {
+  padding: 0 24px 64px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.auth-back {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  font-family: inherit;
+  padding: 0;
+  margin: 32px 0 24px;
+  transition: color 0.15s ease;
+}
+.auth-back:hover { color: var(--color-black); }
+
+/* ── Card (matches bulk-form-wrap) ── */
+.auth-card {
+  background-color: var(--color-bg-soft);
+  border-radius: 20px;
+  padding: 48px;
+  width: 100%;
+  max-width: 460px;
+}
+
+/* Tabs */
+.auth-tabs {
+  display: flex;
+  background-color: var(--color-white);
+  border-radius: 999px;
+  padding: 5px;
+  margin-bottom: 28px;
+  border: 1px solid var(--color-border);
+}
+
+.auth-tabs button {
+  flex: 1;
+  padding: 11px 0;
+  background: none;
+  border: none;
+  border-radius: 999px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  font-family: inherit;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.auth-tabs button.active {
+  background-color: var(--color-black);
+  color: var(--color-white);
+}
+
+/* Form */
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.auth-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.auth-field label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.auth-field input {
+  font-family: inherit;
+  font-size: 0.9rem;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-white);
+  color: var(--color-text);
+  outline: none;
+  width: 100%;
+  transition: border-color 0.15s ease;
+}
+.auth-field input:focus { border-color: var(--color-black); }
+
+.auth-password-wrap { position: relative; }
+.auth-password-wrap input { padding-right: 44px; }
+
+.auth-eye-btn {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+  padding: 0;
+}
+
+.auth-error {
+  font-size: 0.75rem;
+  color: #e8211b;
+}
+
+.auth-forgot {
+  text-align: right;
+  margin-top: -6px;
+}
+.auth-forgot button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  font-family: inherit;
+  text-decoration: underline;
+}
+.auth-forgot button:hover { color: var(--color-black); }
+
+.auth-submit-btn {
+  width: 100%;
+  padding: 14px 0;
+  background-color: var(--color-black);
+  color: var(--color-white);
+  border: none;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  margin-top: 6px;
+  transition: background-color 0.15s ease;
+}
+.auth-submit-btn:hover:not(:disabled) { background-color: #2c2c2c; }
+.auth-submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.auth-switch {
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  margin-top: 24px;
+}
+.auth-switch button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--color-black);
+  font-family: inherit;
+}
+
+/* ── Responsive ── */
+@media (max-width: 560px) {
+  .auth-hero h1 { font-size: 1.9rem; }
+  .auth-card { padding: 32px 24px; }
+}

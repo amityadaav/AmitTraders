@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { FaBoxes, FaTruck, FaHandshake, FaCheckCircle } from 'react-icons/fa'
-import { bulkTiers } from '../services/productService'
+import { bulkTiers } from '../../services/productService'
 import './BulkOrder.css'
 
 const SHOE_TYPES = ['Running shoes', 'Casual sneakers', 'Loafers', 'Sports shoes', 'Kids shoes', 'Mixed / not sure yet']

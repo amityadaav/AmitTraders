@@ -120,3 +120,71 @@
     font-size: 2.2rem;
   }
 }
+.hero-banner-main {
+  position: relative;
+  overflow: hidden;
+  background-image: none; /* slides now handle the image */
+}
+
+.hero-banner-slide {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  transition: opacity 1s ease-in-out;
+}
+
+.hero-banner-content {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-banner-dots {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  z-index: 2;
+}
+
+.hero-banner-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.5);
+  transition: background-color 0.2s ease;
+}
+.hero-banner-dot.active {
+  background-color: #fff;
+}
+
+.hero-slider-arrow-left { left: 16px; }
+.hero-slider-arrow-right { right: 16px; }
+
+/* Link elements need to look like the old div/anchor */
+.hero-banner {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+.hero-banner-small {
+  position: relative;
+  background-size: cover;
+  background-position: center;
+}
+
+.hero-banner-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.hero-banner-red .hero-banner-overlay {
+  background: linear-gradient(135deg, rgba(232, 33, 27, 0.75), rgba(0, 0, 0, 0.45));
+}
+
+.hero-banner-orange .hero-banner-overlay {
+  background: linear-gradient(135deg, rgba(230, 126, 34, 0.75), rgba(0, 0, 0, 0.45));
+}
